@@ -1,0 +1,285 @@
+.paybill-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--district-bg);
+  min-height: 100vh;
+  animation: fadeIn var(--transition-normal) ease both;
+  padding-bottom: 0; /* Handled inside numpad container */
+}
+
+/* Header */
+.paybill-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--district-border);
+}
+
+.back-btn {
+  color: var(--district-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paybill-header-title h3 {
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--district-text);
+  line-height: 1.2;
+}
+
+.paybill-header-title p {
+  font-size: 10px;
+  color: var(--district-muted);
+}
+
+/* Body Content Scrollable area before numpad */
+.paybill-body-content {
+  flex: 1;
+  padding: var(--space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Big Amount Entry area */
+.amount-input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) 0 var(--space-4);
+  text-align: center;
+}
+
+.enter-bill-label {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  color: var(--district-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.amount-display-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  min-height: 56px;
+}
+
+.amount-currency-symbol {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--district-text-secondary);
+  margin-right: 4px;
+}
+
+.amount-val {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--district-text);
+  letter-spacing: -0.02em;
+}
+
+.amount-cursor {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-light);
+  color: var(--district-purple);
+  margin-left: 2px;
+  animation: cursorBlink 0.8s infinite;
+}
+
+.gst-hint-subtext {
+  font-size: 10px;
+  color: var(--district-text-dim);
+  margin-top: 4px;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Split squad V2 card toggle */
+.split-squad-card {
+  background: var(--district-surface);
+  border: 1px solid var(--district-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.split-squad-card:hover {
+  border-color: var(--district-border-light);
+}
+
+.split-squad-card.active {
+  border-color: var(--district-purple);
+  background: #150F2A; /* Deep premium purple overlay tint */
+  box-shadow: 0 4px 20px var(--district-purple-glow);
+}
+
+.squad-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.squad-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.squad-purple-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--district-text);
+  transition: color var(--transition-fast);
+}
+
+.split-squad-card.active .squad-purple-title {
+  color: var(--district-purple-light);
+}
+
+.squad-purple-desc {
+  font-size: var(--text-xs);
+  color: var(--district-purple-light);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: 2px;
+}
+
+.squad-sub-desc {
+  font-size: 10px;
+  color: var(--district-muted);
+}
+
+/* Squad toggle switch capsule */
+.squad-toggle-switch {
+  width: 38px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--district-border-light);
+  position: relative;
+  transition: background-color var(--transition-fast);
+}
+
+.squad-toggle-switch.active {
+  background-color: var(--district-purple);
+}
+
+.squad-switch-dot {
+  width: 14px;
+  height: 14px;
+  background-color: white;
+  border-radius: var(--radius-full);
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform var(--transition-spring);
+}
+
+.squad-toggle-switch.active .squad-switch-dot {
+  transform: translateX(18px);
+}
+
+/* Cashback wallet promo banner */
+.cashback-wallet-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.06) 0%, rgba(108, 92, 231, 0.06) 100%);
+  border: 1px solid rgba(108, 92, 231, 0.15);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+.gift-emoji {
+  font-size: var(--text-xl);
+}
+
+.banner-wallet-desc h4 {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--district-text);
+  margin-bottom: 1px;
+}
+
+.banner-wallet-desc p {
+  font-size: 10px;
+  color: var(--district-muted);
+}
+
+/* Coupons scroll */
+.coupons-scroller-section h4 {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  color: var(--district-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+}
+
+.coupons-scroll {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+}
+
+.coupons-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.coupon-card-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background-color: var(--district-surface);
+  border: 1px solid var(--district-border);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  min-width: 220px;
+  transition: all var(--transition-fast);
+}
+
+.coupon-card-pill:hover {
+  background-color: var(--district-surface-hover);
+  border-color: var(--district-border-light);
+}
+
+.coupon-card-pill.applied {
+  border-color: var(--district-purple);
+  background-color: var(--district-purple-subtle);
+}
+
+.coupon-tag-emoji {
+  font-size: var(--text-md);
+}
+
+.coupon-code-details h5 {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--district-text);
+  margin-bottom: 1px;
+}
+
+.coupon-code-details p {
+  font-size: 10px;
+  color: var(--district-muted);
+}
+
+/* Action button bar */
+.paybill-action-bar {
+  padding: var(--space-3) var(--space-4) 0;
+  background-color: #050507;
+}

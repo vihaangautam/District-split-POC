@@ -1,0 +1,1110 @@
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  .wrap {
+    padding: 1rem 0;
+    font-family: var(--font-sans)
+  }
+
+  .phone {
+    background: #0D0D0D;
+    border-radius: 24px;
+    border: 1.5px solid #2D2D2D;
+    overflow: hidden;
+    width: 240px;
+    margin: 0 auto
+  }
+
+  .phone-bar {
+    background: #141414;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.5px solid #1E1E1E
+  }
+
+  .phone-bar span {
+    font-size: 10px;
+    color: #666
+  }
+
+  .screen {
+    background: #111;
+    padding: 0;
+    min-height: 360px
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px
+  }
+
+  .tab-btn {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    cursor: pointer
+  }
+
+  .tab-btn.on {
+    background: #1E0A07;
+    color: #F4A491;
+    border-color: #7A2A18
+  }
+
+  .tab {
+    display: none
+  }
+
+  .tab.show {
+    display: block
+  }
+
+  h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 10px
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: 8px
+  }
+
+  p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: 8px
+  }
+
+  .issue-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary)
+  }
+
+  .issue-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px
+  }
+
+  .dot-red {
+    background: #E24B4A
+  }
+
+  .dot-amber {
+    background: #EF9F27
+  }
+
+  .dot-green {
+    background: #639922
+  }
+
+  .issue-text {
+    flex: 1
+  }
+
+  .issue-text strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    display: block;
+    margin-bottom: 2px
+  }
+
+  .issue-text span {
+    font-size: 12px;
+    color: var(--color-text-secondary)
+  }
+
+  .idea-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 12px 14px;
+    margin-bottom: 10px
+  }
+
+  .idea-card.winner {
+    border-color: #534AB7;
+    border-width: 1.5px
+  }
+
+  .idea-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px
+  }
+
+  .b-purple {
+    background: #EEEDFE;
+    color: #3C3489
+  }
+
+  .b-green {
+    background: #EAF3DE;
+    color: #27500A
+  }
+
+  .b-amber {
+    background: #FAEEDA;
+    color: #633806
+  }
+
+  .b-red {
+    background: #FCEBEB;
+    color: #791F1F
+  }
+
+  .fix-row {
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start
+  }
+
+  .fix-num {
+    background: #534AB7;
+    color: #CECBF6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px
+  }
+
+  .fix-content strong {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    display: block;
+    margin-bottom: 2px
+  }
+
+  .fix-content span {
+    font-size: 12px;
+    color: var(--color-text-secondary)
+  }
+
+  .screen-label {
+    font-size: 10px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: .05em;
+    text-transform: uppercase
+  }
+
+  .d-screen {
+    padding: 10px 12px
+  }
+
+  .d-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid #1E1E1E
+  }
+
+  .d-back {
+    color: #7B61FF;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    gap: 3px
+  }
+
+  .d-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #FFF;
+    flex: 1;
+    text-align: center
+  }
+
+  .d-amt {
+    font-size: 26px;
+    font-weight: 600;
+    color: #FFF;
+    text-align: center;
+    margin: 8px 0 4px
+  }
+
+  .d-sub {
+    font-size: 10px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 14px
+  }
+
+  .d-toggle-row {
+    background: #1A1A1A;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px
+  }
+
+  .d-toggle-label {
+    font-size: 11px;
+    color: #CCC;
+    font-weight: 500
+  }
+
+  .d-toggle-sub {
+    font-size: 9px;
+    color: #666;
+    margin-top: 1px
+  }
+
+  .toggle {
+    width: 32px;
+    height: 18px;
+    background: #7B61FF;
+    border-radius: 99px;
+    position: relative;
+    flex-shrink: 0
+  }
+
+  .toggle-dot {
+    width: 14px;
+    height: 14px;
+    background: #FFF;
+    border-radius: 50%;
+    position: absolute;
+    right: 2px;
+    top: 2px
+  }
+
+  .d-sheet {
+    background: #1A1A1A;
+    border-radius: 16px 16px 0 0;
+    padding: 12px;
+    margin-top: 6px
+  }
+
+  .d-sheet-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFF;
+    margin-bottom: 2px
+  }
+
+  .d-sheet-sub {
+    font-size: 9px;
+    color: #888;
+    margin-bottom: 12px
+  }
+
+  .d-section-label {
+    font-size: 9px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 8px
+  }
+
+  .friend-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px
+  }
+
+  .fchip {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #FFF;
+    position: relative
+  }
+
+  .fchip-label {
+    font-size: 8px;
+    color: #888;
+    text-align: center;
+    margin-top: 2px
+  }
+
+  .fchip-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center
+  }
+
+  .fchip.selected::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #7B61FF;
+    border-radius: 50%;
+    border: 1.5px solid #1A1A1A
+  }
+
+  .radar-wrap {
+    background: #111;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: center
+  }
+
+  .radar-ring {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 1px solid #2A2A2A;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center
+  }
+
+  .radar-ring-inner {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 1px solid #2A2A2A;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center
+  }
+
+  .radar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7B61FF;
+    position: absolute
+  }
+
+  .radar-center {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #7B61FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2
+  }
+
+  .radar-person {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px
+  }
+
+  .rp-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid #7B61FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 600
+  }
+
+  .rp-label {
+    font-size: 8px;
+    color: #AAA;
+    white-space: nowrap
+  }
+
+  .radar-label {
+    font-size: 9px;
+    color: #666;
+    margin-top: 8px
+  }
+
+  .split-seg {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px
+  }
+
+  .seg-btn {
+    flex: 1;
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+    border: 0.5px solid #2D2D2D;
+    color: #888;
+    background: #141414;
+    cursor: pointer
+  }
+
+  .seg-btn.on {
+    background: #2A2460;
+    color: #9B8FFF;
+    border-color: #534AB7
+  }
+
+  .share-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 0.5px solid #1E1E1E
+  }
+
+  .share-person {
+    display: flex;
+    align-items: center;
+    gap: 7px
+  }
+
+  .share-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: #FFF
+  }
+
+  .share-name {
+    font-size: 11px;
+    color: #DDD
+  }
+
+  .share-upi {
+    font-size: 9px;
+    color: #666
+  }
+
+  .share-amt {
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFF
+  }
+
+  .d-cta {
+    background: #7B61FF;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px
+  }
+
+  .scan-pulse {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #150F2A;
+    border: 1px dashed #534AB7;
+    position: relative;
+    margin: 0 auto
+  }
+
+  .sp2 {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 1px dashed #3C3489;
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    opacity: .5
+  }
+
+  .sp3 {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 1px dashed #26215C;
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    opacity: .25
+  }
+
+  .badge-new {
+    background: #7B61FF;
+    color: #FFF;
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 20px;
+    vertical-align: middle;
+    margin-left: 4px
+  }
+</style>
+
+<h2 class="sr-only">District Pay Together — product critique, ideas, and redesign spec across 7 screens</h2>
+<div class="wrap">
+
+  <div class="nav-tabs" id="nav">
+    <button class="tab-btn on" onclick="sw('issues')">Issues found</button>
+    <button class="tab-btn" onclick="sw('ideas')">Big ideas</button>
+    <button class="tab-btn" onclick="sw('radar')">Radar concept</button>
+    <button class="tab-btn" onclick="sw('redesign')">Redesigned screens</button>
+    <button class="tab-btn" onclick="sw('fixes')">Exact changes</button>
+  </div>
+
+  <div class="tab show" id="tab-issues">
+    <h2>What's broken, screen by screen</h2>
+
+    <h3 style="margin-top:12px;">Screen 3 — Bill entry + toggle</h3>
+    <div class="issue-row">
+      <div class="issue-dot dot-red"></div>
+      <div class="issue-text"><strong>Toggle placement is wrong</strong><span>"Split with Friends?" toggle is buried
+          between cashback callout and coupons. User enters amount, eyes go to the big purple CTA — they miss the toggle
+          entirely.</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-red"></div>
+      <div class="issue-text"><strong>Toggle looks disabled</strong><span>Dark gray on dark background — the OFF state
+          is invisible. Users can't tell it's interactive.</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>Copy is generic</strong><span>"Split with Friends?" doesn't communicate the value.
+          Should say "Split & collect via UPI — no math".</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>No pre-entry shortcut</strong><span>A group of 5 people sitting at dinner — the
+          organiser has to mentally add the bill, type it, then toggle. The trigger should happen from the restaurant
+          page, before bill entry.</span></div>
+    </div>
+
+    <h3 style="margin-top:16px;">Screen 4 — Pay & Split bottom sheet</h3>
+    <div class="issue-row">
+      <div class="issue-dot dot-red"></div>
+      <div class="issue-text"><strong>Friends section has no logic</strong><span>5 coloured bubbles (Kabir, Meghna,
+          Rohan, Ananya, Ishaan) appear with no explanation of where they came from. Are these District contacts? Phone
+          contacts? Previous co-diners?</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-red"></div>
+      <div class="issue-text"><strong>Bill Share Preview is wrong</strong><span>Shows only "You (Organiser) ₹5,546" even
+          though 5 people are visible above. This is a trust-breaking inconsistency — users won't tap "Split &
+          Pay".</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>Bottom sheet height</strong><span>Sheet clips the split method row. "By Item" tab
+          is partially hidden. On shorter phones this entire section is invisible without scroll.</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>No selected state on friend chips</strong><span>No visual diff between selected
+          and unselected friends. Tapping a chip does nothing visible.</span></div>
+    </div>
+
+    <h3 style="margin-top:16px;">Screen 5 — Add new dining partner</h3>
+    <div class="issue-row">
+      <div class="issue-dot dot-red"></div>
+      <div class="issue-text"><strong>Manual UPI entry is a dead-end</strong><span>Asking users to type "name@upi" at a
+          restaurant table, on a phone, with autocorrect on, after a meal — this will fail 60% of the time.</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>No contact picker</strong><span>No integration with phone contacts. Most UPI apps
+          auto-suggest. This form reinvents the wheel badly.</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>Sheet covers split preview</strong><span>When "Add New" form opens, the bill share
+          preview (the main value signal) disappears behind the form.</span></div>
+    </div>
+
+    <h3 style="margin-top:16px;">Screen 6 — All added, Custom mode</h3>
+    <div class="issue-row">
+      <div class="issue-dot dot-green"></div>
+      <div class="issue-text"><strong>Good: ✅ Everything matches callout</strong><span>The green success bar is a strong
+          trust signal. Keep this.</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>₹1386.5 — unformatted</strong><span>The decimal .5 needs to show as ₹1,386.50.
+          Indian number formatting also needs commas (₹1,386.50 not ₹1386.5).</span></div>
+    </div>
+    <div class="issue-row">
+      <div class="issue-dot dot-amber"></div>
+      <div class="issue-text"><strong>No UPI link generation visible</strong><span>The whole point of this screen is
+          that each person gets a payment link. There's no indication of what happens after tapping "Split & Pay
+          ₹5,546".</span></div>
+    </div>
+
+    <h3 style="margin-top:16px;">Screen 7 — By Item alert</h3>
+    <div class="issue-row">
+      <div class="issue-dot dot-red"></div>
+      <div class="issue-text"><strong>Browser alert() is a product crime</strong><span>A native browser alert() dialog —
+          white, system-font, looks like a phishing popup. This destroys trust completely. Must be replaced with an
+          in-sheet toast or inline explainer.</span></div>
+    </div>
+  </div>
+
+  <div class="tab" id="tab-ideas">
+    <h2>5 ideas, ranked</h2>
+
+    <div class="idea-card winner">
+      <div class="idea-title"><i class="ti ti-radar" aria-hidden="true" style="font-size:16px;color:#7B61FF"></i> Dining
+        radar — nearby contacts <span class="badge b-purple">Recommended</span></div>
+      <p style="font-size:12px;margin-bottom:6px;">When you open Pay & Split at a restaurant, District pings nearby
+        District users (Bluetooth/GPS proximity, ~10m radius). Your dining companions show up as floating avatars on a
+        radar. Tap to add them — no UPI ID typing needed. They get a push notification: "Vihaan wants to split the Fatty
+        Bao bill with you." One tap to accept, one tap to pay.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+        <span class="badge b-green">Highest UX lift</span>
+        <span class="badge b-amber">Needs BLE/location permission</span>
+        <span class="badge b-purple">Viral: installs District to be "findable"</span>
+      </div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-title"><i class="ti ti-qrcode" aria-hidden="true" style="font-size:16px;color:#639922"></i> QR
+        invite — organiser shows, others scan</div>
+      <p style="font-size:12px;margin-bottom:6px;">Organiser generates a session QR. Friends scan it with their District
+        app or camera, auto-join the split session. Works offline. No UPI ID needed — District handles auth. Like a room
+        code for a bill.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge b-green">Zero friction for joiners</span>
+        <span class="badge b-amber">Requires others to have District</span>
+      </div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-title"><i class="ti ti-brand-whatsapp" aria-hidden="true"
+          style="font-size:16px;color:#639922"></i> WhatsApp group import</div>
+      <p style="font-size:12px;margin-bottom:6px;">Organiser picks the WhatsApp group for this outing. District reads
+        group members, pre-populates the split sheet. Friends who don't have District get a WA message with a one-tap
+        UPI link.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge b-green">Works even without District</span>
+        <span class="badge b-amber">WA permissions complex on iOS</span>
+      </div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-title"><i class="ti ti-camera" aria-hidden="true" style="font-size:16px;color:#BA7517"></i> OCR
+        receipt scan — by item auto-assign</div>
+      <p style="font-size:12px;margin-bottom:6px;">Camera scans the physical receipt. District OCRs it into line items.
+        Each person taps the items they had. Remaining items split equally. Tip auto-detected.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge b-amber">High wow factor</span>
+        <span class="badge b-red">Complex ML, V2 scope</span>
+      </div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-title"><i class="ti ti-history" aria-hidden="true" style="font-size:16px;color:#888"></i> Dining
+        group memory</div>
+      <p style="font-size:12px;margin-bottom:6px;">District remembers who you've dined with before at this venue or in
+        general. "You usually dine with Meghna and Kabir — add them?" One-tap group recall.</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span class="badge b-green">Low effort, high return</span>
+        <span class="badge b-green">Build on top of Radar</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab" id="tab-radar">
+    <h2>Radar concept — how it works</h2>
+    <p style="margin-bottom:14px;">The user opens Pay & Split inside a restaurant. District activates a 10m BLE/GPS
+      scan. Nearby District users who are also at this restaurant appear as avatars on a pulsing radar ring. Tap to
+      invite. They get a push. One-tap accept. Done.</p>
+
+    <div class="screen-label">Radar UI — inside Pay & Split sheet</div>
+    <div class="phone">
+      <div class="phone-bar"><span>9:41</span><span>...</span></div>
+      <div class="screen">
+        <div class="d-screen">
+          <div class="d-top">
+            <div class="d-back"><i class="ti ti-chevron-left" aria-hidden="true" style="font-size:12px"></i><span>The
+                Fatty Bao</span></div>
+          </div>
+          <div class="d-sheet">
+            <div class="d-sheet-title">Pay & Split Bill</div>
+            <div class="d-sheet-sub">Total Bill: ₹5,546</div>
+
+            <div class="d-section-label">Who's at the table? <span class="badge-new">Nearby</span></div>
+            <div class="radar-wrap">
+              <div style="position:relative;width:160px;height:160px;margin:0 auto">
+                <div class="sp3"></div>
+                <div class="sp2"></div>
+                <div class="scan-pulse">
+                  <div class="radar-center" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
+                    <i class="ti ti-user" aria-hidden="true" style="font-size:12px;color:#FFF"></i>
+                  </div>
+                  <div class="radar-person" style="top:-8px;left:30px">
+                    <div class="rp-avatar" style="background:#2A1E3A;color:#C084FC">M</div>
+                    <span class="rp-label">Meghna</span>
+                  </div>
+                  <div class="radar-person" style="bottom:0px;left:55px">
+                    <div class="rp-avatar" style="background:#1E2A1E;color:#4ADE80">K</div>
+                    <span class="rp-label">Kabir</span>
+                  </div>
+                  <div class="radar-person" style="top:28px;right:-10px">
+                    <div class="rp-avatar" style="background:#3A2A1E;color:#FBA94A">R</div>
+                    <span class="rp-label">Rohan</span>
+                  </div>
+                </div>
+              </div>
+              <div class="radar-label">3 District users detected nearby · tap to add</div>
+            </div>
+
+            <div class="d-section-label">Added (3 of 3 tapped)</div>
+            <div class="friend-chips">
+              <div class="fchip-wrap">
+                <div class="fchip selected" style="background:#2A1E3A">M</div><span class="fchip-label">Meghna</span>
+              </div>
+              <div class="fchip-wrap">
+                <div class="fchip selected" style="background:#1E2A1E">K</div><span class="fchip-label">Kabir</span>
+              </div>
+              <div class="fchip-wrap">
+                <div class="fchip selected" style="background:#3A2A1E">R</div><span class="fchip-label">Rohan</span>
+              </div>
+              <div class="fchip-wrap">
+                <div class="fchip" style="background:#222;border:1px dashed #444;color:#888">+</div><span
+                  class="fchip-label">Add UPI</span>
+              </div>
+            </div>
+
+            <div class="split-seg">
+              <div class="seg-btn on"><i class="ti ti-equal" aria-hidden="true"
+                  style="font-size:11px;margin-right:3px"></i>Equal</div>
+              <div class="seg-btn"><i class="ti ti-pencil" aria-hidden="true"
+                  style="font-size:11px;margin-right:3px"></i>Custom</div>
+              <div class="seg-btn"><i class="ti ti-list" aria-hidden="true"
+                  style="font-size:11px;margin-right:3px"></i>By Item</div>
+            </div>
+
+            <div class="share-row">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#534AB7">Org</div>
+                <div>
+                  <div class="share-name">You</div>
+                  <div class="share-upi">vihaan@okaxis</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+            <div class="share-row">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#2A1E3A">M</div>
+                <div>
+                  <div class="share-name">Meghna</div>
+                  <div class="share-upi">meghna@okhdfc</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+            <div class="share-row">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#1E2A1E">K</div>
+                <div>
+                  <div class="share-name">Kabir</div>
+                  <div class="share-upi">kabir@okhdfcbank</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+            <div class="share-row" style="border:none">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#3A2A1E">R</div>
+                <div>
+                  <div class="share-name">Rohan</div>
+                  <div class="share-upi">rohan@okicici</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+
+            <div
+              style="background:#0D2010;border-radius:8px;padding:7px 10px;margin-top:8px;font-size:9px;color:#4ADE80;display:flex;align-items:center;gap:5px">
+              <i class="ti ti-check" aria-hidden="true" style="font-size:12px"></i> ₹5,546 = ₹1,386.50 × 4 · Everything
+              matches!</div>
+            <div class="d-cta">Split & Pay ₹5,546</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:12px;"><strong style="color:var(--color-text-primary);">How it works
+        technically:</strong> District uses the device's BLE beacon + GPS cross-reference with the restaurant's known
+      location. Only District users who are also actively in the Pay screen at this restaurant appear. Privacy: users
+      opt-in once per session, no persistent tracking. Non-District friends → fallback to "Add UPI ID" chip.</p>
+  </div>
+
+  <div class="tab" id="tab-redesign">
+    <h2>Redesigned screens (annotated)</h2>
+
+    <div class="screen-label">Screen 3 — Bill entry (BEFORE → AFTER)</div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px">
+      <div>
+        <div style="font-size:10px;color:#E24B4A;text-align:center;margin-bottom:4px">BEFORE</div>
+        <div class="phone">
+          <div class="phone-bar"><span>9:41</span><span>...</span></div>
+          <div class="screen">
+            <div class="d-screen">
+              <div style="font-size:10px;color:#AAA;margin-bottom:6px;text-align:center">The Fatty Bao</div>
+              <div class="d-amt">₹5,546</div>
+              <div class="d-sub">inclusive of all taxes</div>
+              <div class="d-toggle-row" style="opacity:.4">
+                <div>
+                  <div class="d-toggle-label">Split with Friends?</div>
+                  <div class="d-toggle-sub">Pick dining partners...</div>
+                </div>
+                <div style="width:32px;height:18px;background:#333;border-radius:99px"></div>
+              </div>
+              <div
+                style="background:#1A1A2A;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:10px;color:#AAA">
+                Extra 10% Wallet Cashback</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+                <div style="background:#1A1A1A;border-radius:8px;padding:7px;font-size:9px;color:#888">SAVEMORE</div>
+                <div style="background:#1A1A1A;border-radius:8px;padding:7px;font-size:9px;color:#888">DISTRICTDINE
+                </div>
+              </div>
+              <div
+                style="background:#7B61FF;border-radius:10px;padding:11px;text-align:center;font-size:11px;font-weight:600;color:#FFF">
+                Proceed to Pay ₹5,546</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;color:#4ADE80;text-align:center;margin-bottom:4px">AFTER</div>
+        <div class="phone">
+          <div class="phone-bar"><span>9:41</span><span>...</span></div>
+          <div class="screen">
+            <div class="d-screen">
+              <div style="font-size:10px;color:#AAA;margin-bottom:6px;text-align:center">The Fatty Bao</div>
+              <div class="d-amt">₹5,546</div>
+              <div class="d-sub">inclusive of all taxes</div>
+              <div
+                style="background:#150F2A;border:1px solid #534AB7;border-radius:12px;padding:10px 12px;margin-bottom:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                  <span style="font-size:11px;font-weight:600;color:#9B8FFF">Split with squad</span>
+                  <div class="toggle">
+                    <div class="toggle-dot"></div>
+                  </div>
+                </div>
+                <div style="font-size:9px;color:#7B61FF">No WhatsApp math — send UPI links instantly</div>
+                <div style="margin-top:8px;font-size:9px;color:#888">Your group pays their share directly to you</div>
+              </div>
+              <div
+                style="background:#1A1A2A;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:10px;color:#AAA">
+                Extra 10% Wallet Cashback</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+                <div style="background:#1A1A1A;border-radius:8px;padding:7px;font-size:9px;color:#888">SAVEMORE</div>
+                <div style="background:#1A1A1A;border-radius:8px;padding:7px;font-size:9px;color:#888">DISTRICTDINE
+                </div>
+              </div>
+              <div
+                style="background:#7B61FF;border-radius:10px;padding:11px;text-align:center;font-size:11px;font-weight:600;color:#FFF">
+                Proceed to Pay ₹5,546</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-label">Screen 4 — Pay & Split sheet (AFTER)</div>
+    <div class="phone" style="margin-bottom:16px">
+      <div class="phone-bar"><span>9:41</span><span>...</span></div>
+      <div class="screen">
+        <div class="d-screen">
+          <div class="d-top">
+            <div class="d-back"><i class="ti ti-chevron-left" aria-hidden="true"
+                style="font-size:12px"></i><span>Back</span></div>
+          </div>
+          <div class="d-amt" style="font-size:20px">₹5,546</div>
+          <div class="d-sheet">
+            <div class="d-sheet-title">Pay & Split Bill</div>
+            <div class="d-sheet-sub">4 people · ₹1,386.50 each</div>
+            <div class="d-section-label">Nearby on District <span class="badge-new">3 found</span></div>
+            <div class="friend-chips">
+              <div class="fchip-wrap">
+                <div class="fchip selected" style="background:#2A1E3A">M</div><span class="fchip-label">Meghna ✓</span>
+              </div>
+              <div class="fchip-wrap">
+                <div class="fchip" style="background:#1A2A3A">K</div><span class="fchip-label">Kabir</span>
+              </div>
+              <div class="fchip-wrap">
+                <div class="fchip selected" style="background:#3A2A1E">R</div><span class="fchip-label">Rohan ✓</span>
+              </div>
+              <div class="fchip-wrap">
+                <div class="fchip" style="background:#222;border:1px dashed #444;color:#888">+</div><span
+                  class="fchip-label">Add UPI</span>
+              </div>
+            </div>
+            <div class="split-seg">
+              <div class="seg-btn on">Equal</div>
+              <div class="seg-btn">Custom</div>
+              <div class="seg-btn">By Item</div>
+            </div>
+            <div class="share-row">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#534AB7">V</div>
+                <div>
+                  <div class="share-name">You</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+            <div class="share-row">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#2A1E3A">M</div>
+                <div>
+                  <div class="share-name">Meghna</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+            <div class="share-row" style="border:none">
+              <div class="share-person">
+                <div class="share-avatar" style="background:#3A2A1E">R</div>
+                <div>
+                  <div class="share-name">Rohan</div>
+                </div>
+              </div>
+              <div class="share-amt">₹1,386.50</div>
+            </div>
+            <div
+              style="background:#0D2010;border-radius:8px;padding:7px 10px;margin-top:8px;font-size:9px;color:#4ADE80">
+              <i class="ti ti-check" aria-hidden="true"></i> Everything matches!</div>
+            <div class="d-cta">Split & Pay ₹5,546</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab" id="tab-fixes">
+    <h2>Exact changes per screen</h2>
+    <p style="margin-bottom:12px;">In priority order. Fixes 1–5 are must-haves before the cold email. 6–8 are "wow"
+      additions.</p>
+
+    <div class="fix-row">
+      <div class="fix-num">1</div>
+      <div class="fix-content"><strong>Screen 3: Replace toggle with a purple bordered card</strong><span>Remove the
+          flat gray toggle. Replace with a distinct purple-bordered card with copy "Split with squad · No WhatsApp
+          math". The card itself is the toggle — tap anywhere to activate. Unmissable.</span></div>
+    </div>
+    <div class="fix-row">
+      <div class="fix-num">2</div>
+      <div class="fix-content"><strong>Screen 4: Bill Share Preview must show ALL participants
+          immediately</strong><span>As soon as any friend chip is tapped, their row appears in the preview below with
+          their share amount. The preview is live and reactive. This is the core trust signal — don't hide it.</span>
+      </div>
+    </div>
+    <div class="fix-row">
+      <div class="fix-num">3</div>
+      <div class="fix-content"><strong>Screen 7: Kill the browser alert()</strong><span>Replace with an inline
+          dismissible banner inside the sheet. Style: dark background, purple left-border, small icon, one-line text, ×
+          close. This alone makes the demo look production-ready vs. a weekend hack.</span></div>
+    </div>
+    <div class="fix-row">
+      <div class="fix-num">4</div>
+      <div class="fix-content"><strong>Screen 6: Fix number formatting</strong><span>₹1386.5 → ₹1,386.50. Use
+          toLocaleString('en-IN', {minimumFractionDigits:2}). Apply to every amount displayed everywhere. This is the #1
+          thing that makes a fintech POC look amateur.</span></div>
+    </div>
+    <div class="fix-row">
+      <div class="fix-num">5</div>
+      <div class="fix-content"><strong>Screen 5: Add contact picker first, UPI input second</strong><span>Reorder the
+          Add flow: (1) Phone contacts picker appears first, showing name + phone, (2) If selected, auto-resolve their
+          UPI via known mappings or ask them to confirm, (3) Only if no contact — show manual UPI input. Label it "Add
+          by UPI ID instead".</span></div>
+    </div>
+    <div class="fix-row">
+      <div class="fix-num">6</div>
+      <div class="fix-content"><strong>Screen 4: Add "Nearby on District" radar section</strong><span>Above the friend
+          chips, add a subtle "X people nearby on District" pill. Tap it to expand the radar. This is the differentiator
+          that no Splitwise or Paytm feature has. Even if the backend is mocked for the POC — show the UI. Label it
+          "coming soon" or demo with hardcoded names.</span></div>
+    </div>
+    <div class="fix-row">
+      <div class="fix-num">7</div>
+      <div class="fix-content"><strong>Post-split: Add a "Collection sent" confirmation screen</strong><span>After
+          "Split & Pay", show a success screen: animated check, each person's name + their UPI link status
+          (Sent/Pending), and a "Nudge" button per person. This closes the loop and shows District thinking about the
+          full journey, not just the payment moment.</span></div>
+    </div>
+    <div class="fix-row" style="border:none">
+      <div class="fix-num">8</div>
+      <div class="fix-content"><strong>Screen 2 (restaurant page): Add "Pay & Split" as a third
+          CTA</strong><span>Currently "Book a table" and "Pay bill" sit at the bottom. Add a third option "Pay & Split"
+          as a secondary-coloured button. This is where group diners would tap when sitting down — before even entering
+          the bill. This entry point is more natural than the toggle on the bill screen.</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function sw(t) {
+    document.querySelectorAll('.tab').forEach(function (el) { el.classList.remove('show') });
+    document.querySelectorAll('.tab-btn').forEach(function (el) { el.classList.remove('on') });
+    document.getElementById('tab-' + t).classList.add('show');
+    var btns = document.querySelectorAll('.tab-btn');
+    var map = { issues: 0, ideas: 1, radar: 2, redesign: 3, fixes: 4 };
+    if (map[t] !== undefined) btns[map[t]].classList.add('on');
+  }
+</script>

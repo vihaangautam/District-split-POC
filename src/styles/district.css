@@ -1,0 +1,384 @@
+/* ============================================
+   District Design System (V2)
+   Faithfully replicating District's actual UI:
+   - Primary brand color: Purple/Indigo (#6C5CE7)
+   - Accent ratings & warnings: Orange (#E8872A / #F5A623)
+   - Semantic green: Success (#22C55E)
+   - Modern dark mode aesthetic, smooth animations
+   ============================================ */
+
+:root {
+  /* Colors — Brand Primary */
+  --district-purple: #6C5CE7;
+  --district-purple-hover: #5A4BD1;
+  --district-purple-light: #8B7EF0;
+  --district-purple-glow: rgba(108, 92, 231, 0.25);
+  --district-purple-subtle: rgba(108, 92, 231, 0.10);
+  --district-purple-gradient: linear-gradient(135deg, #6C5CE7, #8B5CF6);
+
+  /* Colors — Secondary Accent (Ratings & Badges) */
+  --district-orange: #E8872A;
+  --district-orange-dark: #C66A1A;
+  --district-orange-glow: rgba(232, 135, 42, 0.2);
+  --district-amber: #F5A623;
+
+  /* Colors — Surfaces */
+  --district-bg: #0A0A0C;             /* Deep pitch black background */
+  --district-surface: #141418;        /* Card surfaces */
+  --district-surface-hover: #1E1E24;  /* Card hover state */
+  --district-surface-active: #25252E; /* Active selection */
+  --district-surface-elevated: #1D1D23; /* Numpad keys, modal sheets */
+
+  /* Colors — Borders & Dividers */
+  --district-border: #23232A;
+  --district-border-light: #32323E;
+
+  /* Colors — Text */
+  --district-text: #FFFFFF;
+  --district-text-secondary: #9E9EAA;
+  --district-muted: #7E7E8A;
+  --district-text-dim: #5E5E6A;
+
+  /* Colors — Semantic */
+  --district-success: #22C55E;
+  --district-success-bg: rgba(34, 197, 94, 0.1);
+  --district-warning: #E8872A;
+  --district-warning-bg: rgba(232, 135, 42, 0.1);
+  --district-error: #EF4444;
+  --district-error-bg: rgba(239, 68, 68, 0.1);
+  --district-info: #3B82F6;
+
+  /* Colors — UPI Apps */
+  --gpay-green: #34A853;
+  --phonepe-purple: #5F259F;
+  --paytm-blue: #00BAF2;
+  --upi-dark: #4A4A4A;
+
+  /* Typography */
+  --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+
+  /* Spacing (4px base) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 10px 30px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 15px var(--district-purple-glow);
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Device constraints */
+  --max-width-mobile: 430px; /* iPhone 15 Pro Max width */
+}
+
+/* ============================================
+   Base Resets
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #000; /* Pure black outer frame */
+}
+
+body {
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+  background-color: #050507;
+  color: var(--district-text);
+  line-height: 1.4;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Container App Shell --- */
+.app-shell {
+  max-width: var(--max-width-mobile);
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--district-bg);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 90px; /* Space for BottomNav */
+  border-left: 1px solid var(--district-border);
+  border-right: 1px solid var(--district-border);
+}
+
+.page-content {
+  flex: 1;
+  padding: var(--space-4);
+  animation: fadeIn var(--transition-fast) ease both;
+}
+
+/* ============================================
+   UI Typography & Headings
+   ============================================ */
+h1, h2, h3, h4 {
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+/* ============================================
+   Scrollbars
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--district-border-light);
+  border-radius: var(--radius-full);
+}
+
+/* ============================================
+   General Forms & Interactive Components
+   ============================================ */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+input {
+  color: var(--district-text);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+/* ============================================
+   Dynamic Design & Animations
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpSheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes pulseBorder {
+  0% { border-color: var(--district-border); }
+  50% { border-color: var(--district-purple); }
+  100% { border-color: var(--district-border); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 250ms var(--transition-spring) forwards;
+}
+
+/* ============================================
+   Common Shared Custom Badges/Pills
+   ============================================ */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background-color: var(--district-orange);
+  color: #FFF;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.rating-badge--outline {
+  background: transparent;
+  border: 1px solid var(--district-orange);
+  color: var(--district-orange);
+}
+
+.discount-tag {
+  background: var(--district-purple-subtle);
+  border: 1px dashed var(--district-purple);
+  color: var(--district-purple-light);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  display: inline-block;
+}
+
+.proximity-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--district-warning-bg);
+  border: 1px solid var(--district-orange-glow);
+  color: var(--district-orange);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-4);
+}
+
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--district-surface-elevated);
+  border: 1px solid var(--district-border-light);
+  color: var(--district-text);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-elevated);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: scaleIn 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.toast-success {
+  border-color: var(--district-success);
+  color: var(--district-success);
+}
+
+/* ============================================
+   Aesthetic Overlay Buttons (Sticky bottom options)
+   ============================================ */
+.bottom-sticky-actions {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-width-mobile);
+  padding: var(--space-4);
+  background: linear-gradient(0deg, var(--district-bg) 75%, transparent);
+  border-top: 1px solid var(--district-border);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sticky-buttons-row {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.btn-book-table {
+  flex: 1;
+  border: 1px solid var(--district-text-secondary);
+  border-radius: var(--radius-full);
+  color: var(--district-text);
+  padding: 14px 20px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.btn-pay-bill {
+  flex: 1.2;
+  background: var(--district-text);
+  color: var(--district-bg);
+  border-radius: var(--radius-full);
+  padding: 14px 20px;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--text-base);
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+}
+
+.btn-pay-split {
+  flex: 1.5;
+  background: rgba(108, 92, 231, 0.15);
+  border: 1px solid var(--district-purple);
+  color: var(--district-purple-light);
+  border-radius: var(--radius-full);
+  padding: 14px 10px;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-base);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.15);
+}
+
+.btn-book-table:hover, .btn-pay-bill:hover, .btn-pay-split:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Focus outlines */
+:focus-visible {
+  outline: 2px solid var(--district-purple);
+  outline-offset: 2px;
+}

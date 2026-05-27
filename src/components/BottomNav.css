@@ -1,0 +1,83 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-width-mobile);
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--district-border);
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.bottom-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 6px 0;
+  color: var(--district-muted);
+  font-size: 10px;
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.bottom-nav-icon {
+  margin-bottom: 4px;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+  color: var(--district-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-nav-item:hover .bottom-nav-icon {
+  color: var(--district-text-secondary);
+}
+
+.bottom-nav-item.active {
+  color: var(--district-purple-light);
+}
+
+.bottom-nav-item.active .bottom-nav-icon {
+  color: var(--district-purple);
+  transform: translateY(-2px);
+}
+
+.bottom-nav-label {
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
+}
+
+.bottom-nav-item.active .bottom-nav-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--district-purple-light);
+}
+
+/* Accent bottom bar for active tab */
+.bottom-nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  width: 16px;
+  height: 3px;
+  background-color: var(--district-purple);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px var(--district-purple-glow);
+}
